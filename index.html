@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACL Buddy — Your daily companion through ACL recovery</title>
+<meta name="description" content="365 days of personalized recovery content, daily tracking, and milestone celebrations. Built by a patient, backed by science.">
+<link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy: #0c1425;
+  --navy-mid: #162d50;
+  --blue: #1a56db;
+  --blue-mid: #2563eb;
+  --green: #16a34a;
+  --green-light: #f0fdf4;
+  --green-border: #dcfce7;
+  --bg: #f5f6f8;
+  --card: #fff;
+  --text: #14161f;
+  --text-2: #4b5563;
+  --text-3: #6d7487;
+  --text-4: #a0a6b8;
+  --border: rgba(0,0,0,0.06);
+  --radius: 16px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.03), 0 4px 20px rgba(0,0,0,0.06);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(12, 20, 37, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 0 48px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(37,99,235,0.35);
+}
+.nav-logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nav-logo-text {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.03em;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-cta {
+  background: var(--green);
+  color: #fff !important;
+  padding: 9px 20px;
+  border-radius: 10px;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  transition: background 0.15s !important;
+}
+.nav-cta:hover { background: #15803d !important; color: #fff !important; }
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #133326 100%);
+  padding: 100px 48px 120px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(37,99,235,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(22,163,74,0.15);
+  border: 1px solid rgba(22,163,74,0.3);
+  color: #4ade80;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 28px;
+}
+.hero-eyebrow::before { content: '●'; font-size: 8px; }
+.hero h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  max-width: 800px;
+  margin: 0 auto 20px;
+}
+.hero h1 span { color: #4ade80; }
+.hero-sub {
+  font-size: clamp(16px, 2vw, 20px);
+  color: rgba(255,255,255,0.55);
+  max-width: 560px;
+  margin: 0 auto 44px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 72px;
+  flex-wrap: wrap;
+}
+.appstore-badge {
+  display: inline-block;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.appstore-badge:hover { opacity: 0.85; transform: translateY(-1px); }
+.appstore-badge img {
+  height: 52px;
+  display: block;
+}
+.hero-note {
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+  margin-top: 4px;
+}
+
+/* ===== PHONE MOCKUP ===== */
+.phone-mockup-wrap {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+.phone-frame {
+  width: 280px;
+  background: #0a0f1e;
+  border-radius: 44px;
+  padding: 12px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 40px 80px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.phone-frame img {
+  width: 100%;
+  border-radius: 34px;
+  display: block;
+}
+
+/* ===== SECTION BASE ===== */
+section { padding: 96px 48px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 18px;
+  color: var(--text-3);
+  max-width: 560px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+/* ===== FEATURES ===== */
+#features {
+  background: #fff;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+.feature-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 26px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+.feature-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.feature-desc {
+  font-size: 14px;
+  color: var(--text-3);
+  line-height: 1.7;
+}
+
+/* ===== HOW IT WORKS ===== */
+#how {
+  background: var(--bg);
+}
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 56px;
+  position: relative;
+}
+.steps-row::before {
+  content: '';
+  position: absolute;
+  top: 36px;
+  left: calc(16.67% + 16px);
+  right: calc(16.67% + 16px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  border-radius: 2px;
+  opacity: 0.3;
+}
+.step {
+  text-align: center;
+  position: relative;
+}
+.step-num {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-mid), var(--blue));
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+  font-family: 'JetBrains Mono', monospace;
+  position: relative;
+  z-index: 1;
+}
+.step-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.step-desc {
+  font-size: 14px;
+  color: var(--text-3);
+  line-height: 1.75;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+/* ===== PROVIDERS ===== */
+#providers {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+#providers::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(22,163,74,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+#providers .section-eyebrow { color: #4ade80; }
+#providers .section-title { color: #fff; }
+#providers .section-sub { color: rgba(255,255,255,0.5); }
+.dashboard-frame-wrap {
+  margin-top: 56px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.07),
+    0 40px 100px rgba(0,0,0,0.5);
+  position: relative;
+}
+.dashboard-frame-wrap iframe {
+  width: 100%;
+  height: 860px;
+  border: none;
+  display: block;
+}
+.providers-cta {
+  margin-top: 36px;
+  text-align: center;
+  color: rgba(255,255,255,0.45);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.providers-cta a {
+  color: #4ade80;
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(74,222,128,0.3);
+  transition: border-color 0.15s;
+}
+.providers-cta a:hover { border-color: #4ade80; }
+
+/* ===== STORY ===== */
+#story {
+  background: #fff;
+}
+.story-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.story-text p {
+  font-size: 16px;
+  color: var(--text-2);
+  line-height: 1.85;
+  margin-bottom: 20px;
+}
+.story-text p:last-child { margin-bottom: 0; }
+.story-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0fdf4;
+  border: 1px solid #dcfce7;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+.story-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.story-stat {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.story-stat-num {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.story-stat-label {
+  font-size: 13px;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+/* ===== TESTIMONIALS ===== */
+#social {
+  background: var(--bg);
+}
+.quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+.quote-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.quote-stars {
+  color: #f59e0b;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.quote-text {
+  font-size: 15px;
+  color: var(--text-2);
+  line-height: 1.75;
+  flex: 1;
+  margin-bottom: 20px;
+}
+.quote-author {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.quote-role {
+  font-size: 12px;
+  color: var(--text-4);
+  margin-top: 3px;
+}
+
+/* ===== CTA ===== */
+#cta {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #133326 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(37,99,235,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+#cta .section-title { color: #fff; }
+#cta .section-sub { color: rgba(255,255,255,0.5); margin: 0 auto 40px; }
+.cta-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.cta-provider-note {
+  font-size: 14px;
+  color: rgba(255,255,255,0.35);
+}
+.cta-provider-note a {
+  color: #4ade80;
+  text-decoration: none;
+  font-weight: 500;
+}
+.cta-provider-note a:hover { text-decoration: underline; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: #080d19;
+  padding: 40px 48px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.footer-logo-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.footer-logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.footer-logo-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.footer-copy {
+  font-size: 13px;
+  color: rgba(255,255,255,0.25);
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+.footer-links a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+/* ===== ANIMATIONS ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-up-delay-1 { transition-delay: 0.1s; }
+.fade-up-delay-2 { transition-delay: 0.2s; }
+.fade-up-delay-3 { transition-delay: 0.3s; }
+.fade-up-delay-4 { transition-delay: 0.4s; }
+.fade-up-delay-5 { transition-delay: 0.5s; }
+
+/* ===== QUOTES RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .quotes-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps-row { grid-template-columns: 1fr; gap: 40px; }
+  .steps-row::before { display: none; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 72px 24px 80px; }
+  section { padding: 72px 24px; }
+  .phone-frame { width: 240px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .dashboard-frame-wrap iframe { height: 600px; }
+  .story-inner { grid-template-columns: 1fr; gap: 40px; }
+  .quotes-grid { grid-template-columns: 1fr; }
+  footer { padding: 32px 24px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon"><img src="logo.png" alt="ACL Buddy"></div>
+    <span class="nav-logo-text">ACL Buddy</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#providers">For Providers</a></li>
+    <li><a href="#story">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://apps.apple.com/app/id6758242154" class="nav-cta" target="_blank" rel="noopener">Download</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">iOS App — Available Now</div>
+  <h1>Your daily companion through <span>ACL recovery</span></h1>
+  <p class="hero-sub">365 days of personalized recovery content, daily tracking, and milestone celebrations. Built by a patient, backed by science.</p>
+  <div class="hero-actions">
+    <a href="https://apps.apple.com/app/id6758242154" class="appstore-badge" target="_blank" rel="noopener">
+      <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+    </a>
+  </div>
+  <div class="phone-mockup-wrap">
+    <div class="phone-frame">
+      <img src="screenshot.png" alt="ACL Buddy app screenshot">
+    </div>
+  </div>
+</section>
+
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">Features</div>
+    <h2 class="section-title fade-up fade-up-delay-1">Everything you need to<br>track your recovery</h2>
+    <p class="section-sub fade-up fade-up-delay-2">One app that covers every dimension of ACL recovery — physical, emotional, and everything in between.</p>
+    <div class="features-grid">
+
+      <div class="feature-card fade-up fade-up-delay-1">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#eff6ff,#dbeafe)">📅</div>
+        <div class="feature-title">365 Days of Content</div>
+        <div class="feature-desc">Daily updates on what's healing biologically, athlete recovery stories, and emotional support — personalized to exactly where you are in recovery.</div>
+      </div>
+
+      <div class="feature-card fade-up fade-up-delay-2">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#fff1f2,#ffe4e6)">📊</div>
+        <div class="feature-title">Pain & Swelling Tracking</div>
+        <div class="feature-desc">Log pain (0–10) with location and type, swelling levels, and confidence scores. See trends over time and share with your care team.</div>
+      </div>
+
+      <div class="feature-card fade-up fade-up-delay-3">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)">📐</div>
+        <div class="feature-title">Range of Motion</div>
+        <div class="feature-desc">Track flexion and extension measurements daily. Watch your ROM improve week over week with clear visual charts.</div>
+      </div>
+
+      <div class="feature-card fade-up fade-up-delay-1">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#fefce8,#fef9c3)">🏆</div>
+        <div class="feature-title">Recovery Milestones</div>
+        <div class="feature-desc">44 pre-defined milestones covering every phase of ACL recovery. Create your own with custom emoji. Celebrate every win.</div>
+      </div>
+
+      <div class="feature-card fade-up fade-up-delay-2">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#faf5ff,#ede9fe)">😊</div>
+        <div class="feature-title">Mood & Journal</div>
+        <div class="feature-desc">Daily mood check-ins with context notes and free-form journaling. Recovery is as mental as it is physical — track both.</div>
+      </div>
+
+      <div class="feature-card fade-up fade-up-delay-3">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#fff7ed,#ffedd5)">📸</div>
+        <div class="feature-title">Photo Progress</div>
+        <div class="feature-desc">Capture and track visual recovery progress over time. See your knee heal, side by side, from day one to return to sport.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOR PROVIDERS -->
+<section id="providers">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">For Providers</div>
+    <h2 class="section-title fade-up fade-up-delay-1">Built for patients.<br>Designed for providers.</h2>
+    <p class="section-sub fade-up fade-up-delay-2">See how your patients are really doing between appointments. Real data, every day.</p>
+    <div class="dashboard-frame-wrap fade-up fade-up-delay-3">
+      <iframe src="acl-buddy-dashboard.html" title="ACL Buddy Provider Dashboard Demo" loading="lazy" scrolling="no"></iframe>
+    </div>
+    <div class="providers-cta">
+      Currently used by patients of orthopedic clinics in the US, Europe, and India.<br>
+      Interested in ACL Buddy for your clinic?<br>
+      <a href="mailto:julius@aclbuddy.com">Get in touch at julius@aclbuddy.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">How it works</div>
+    <h2 class="section-title fade-up fade-up-delay-1">Up and running in minutes</h2>
+    <p class="section-sub fade-up fade-up-delay-2">Three simple steps. Then just check in daily and watch your progress compound.</p>
+    <div class="steps-row">
+
+      <div class="step fade-up fade-up-delay-1">
+        <div class="step-num">1</div>
+        <div class="step-title">Download & set up</div>
+        <div class="step-desc">Enter your surgery date, graft type, and recovery details. ACL Buddy calibrates everything to your exact timeline.</div>
+      </div>
+
+      <div class="step fade-up fade-up-delay-2">
+        <div class="step-num">2</div>
+        <div class="step-title">Check in daily</div>
+        <div class="step-desc">A quick 60-second daily check-in tracks everything your PT wants to know — pain, ROM, mood, swelling, and more.</div>
+      </div>
+
+      <div class="step fade-up fade-up-delay-3">
+        <div class="step-num">3</div>
+        <div class="step-title">Watch your progress</div>
+        <div class="step-desc">See trends, hit milestones, and share your data with your care team before every appointment. Progress feels good.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- STORY -->
+<section id="story">
+  <div class="section-inner">
+    <div class="story-inner">
+      <div class="story-text fade-up">
+        <div class="section-eyebrow">About</div>
+        <h2 class="section-title">Built during recovery</h2>
+        <div class="story-badge">🚵 January 7, 2026</div>
+        <p>In 2024, Julius Moorman crashed his BMX bike and tore his ACL. After surgery in January 2026, frustrated by not being able to see or feel daily progress, he built ACL Buddy from his couch.</p>
+        <p>What started as a personal project has grown into a tool used by patients across the world, with orthopedic surgeons and physical therapists now requesting access to patient dashboards.</p>
+        <p>The app is backed by 11 peer-reviewed medical sources and every piece of content has been reviewed for clinical accuracy.</p>
+      </div>
+      <div class="story-stat-grid fade-up fade-up-delay-2">
+        <div class="story-stat">
+          <div class="story-stat-num" style="color:var(--blue)">365</div>
+          <div class="story-stat-label">Days of personalized recovery content</div>
+        </div>
+        <div class="story-stat">
+          <div class="story-stat-num" style="color:var(--green)">44</div>
+          <div class="story-stat-label">Recovery milestones to celebrate</div>
+        </div>
+        <div class="story-stat">
+          <div class="story-stat-num" style="color:#7c3aed">11</div>
+          <div class="story-stat-label">Peer-reviewed medical sources</div>
+        </div>
+        <div class="story-stat">
+          <div class="story-stat-num" style="color:#f97316">Jan '26</div>
+          <div class="story-stat-label">Built during recovery, day one</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="social">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">Reviews</div>
+    <h2 class="section-title fade-up fade-up-delay-1">Loved by patients<br>around the world</h2>
+    <div class="quotes-grid">
+
+      <div class="quote-card fade-up fade-up-delay-1">
+        <div class="quote-stars">★★★★★</div>
+        <div class="quote-text">"Really thoughtful and encouraging app. Forces me to look at the data and the positives in the long road of recovery."</div>
+        <div class="quote-author">App Store Review</div>
+      </div>
+
+      <div class="quote-card fade-up fade-up-delay-2">
+        <div class="quote-stars">★★★★★</div>
+        <div class="quote-text">"It keeps getting better with every update, amazing"</div>
+        <div class="quote-author">App Store Review</div>
+      </div>
+
+      <div class="quote-card fade-up fade-up-delay-3">
+        <div class="quote-stars">★★★★★</div>
+        <div class="quote-text">"I showed this app to my physical therapist and she loved it."</div>
+        <div class="quote-author">ACL Buddy user</div>
+        <div class="quote-role">Cleveland, OH</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-inner">
+    <h2 class="section-title">Start your recovery<br>journey today</h2>
+    <p class="section-sub">Free to download. Built by a patient who knows exactly what you're going through.</p>
+    <div class="cta-actions">
+      <a href="https://apps.apple.com/app/id6758242154" class="appstore-badge" target="_blank" rel="noopener">
+        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" style="height:52px">
+      </a>
+      <div class="cta-provider-note">Are you a provider? <a href="mailto:julius@aclbuddy.com">Contact us at julius@aclbuddy.com</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">
+      <div class="footer-logo-icon"><img src="logo.png" alt="ACL Buddy"></div>
+      <span class="footer-logo-text">ACL Buddy</span>
+    </a>
+    <div class="footer-copy">© 2026 ACL Buddy · <a href="mailto:julius@aclbuddy.com" style="color:rgba(255,255,255,0.35);text-decoration:none">julius@aclbuddy.com</a></div>
+    <ul class="footer-links">
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="mailto:julius@aclbuddy.com">Contact</a></li>
+      <li><a href="https://apps.apple.com/app/id6758242154" target="_blank" rel="noopener">App Store</a></li>
+    </ul>
+  </div>
+</footer>
+
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Active nav link highlight
+const sections = document.querySelectorAll('section[id], footer[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.style.color = '');
+      const id = entry.target.id;
+      const active = document.querySelector(`.nav-links a[href="#${id}"]`);
+      if (active && !active.classList.contains('nav-cta')) {
+        active.style.color = '#fff';
+      }
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => sectionObserver.observe(s));
+</script>
+
+</body>
+</html>
